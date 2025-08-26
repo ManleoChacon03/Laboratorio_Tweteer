@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --sidebar-bg: #2c3e50;
+    --main-bg: #ecf0f1;
+    --card-bg: #ffffff;
+    --primary-color: #1DA1F2;
+    --text-color-light: #ecf0f1;
+    --text-color-dark: #2c3e50;
+    --border-color: #bdc3c7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-color-dark);
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Barra Lateral --- */
+.sidebar {
+    flex: 0 0 340px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-color-light);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sidebar-section h2 {
+    font-weight: 500;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #34495e;
+    padding-bottom: 10px;
+}
+
+/* Perfil */
+.profile-editor { text-align: center; }
+.profile-pic-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px;
+}
+#profilePicPreview {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+#profilePicInput { display: none; }
+.upload-pic-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--text-color-light);
+    color: var(--sidebar-bg);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 2px solid var(--sidebar-bg);
+}
+
+.sidebar input[type="text"], .sidebar textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background-color: #34495e;
+    color: var(--text-color-light);
+    font-size: 1em;
+    margin-bottom: 15px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#saveProfileBtn { background-color: #27ae60; color: white; }
+#saveProfileBtn:hover { background-color: #2ecc71; }
+
+/* Formulario de Tweet */
+.tweet-form textarea { resize: vertical; }
+.image-preview {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: none;
+}
+.tweet-actions { display: flex; gap: 10px; }
+#addImageBtn { background-color: #9b59b6; color: white; }
+#addImageBtn:hover { background-color: #8e44ad; }
+#postTweetBtn { background-color: var(--primary-color); color: white; flex: 1; }
+#postTweetBtn:hover { background-color: #5dade2; }
+
+/* --- Contenido Principal (Timeline) --- */
+.main-content {
+    flex: 1;
+    padding: 25px;
+}
+.main-content h1 { margin-bottom: 25px; font-weight: 500; }
+
+.tweet-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    position: relative;
+}
+.tweet-author-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.tweet-body { flex: 1; }
+.tweet-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.tweet-author-name { font-weight: 700; }
+.tweet-timestamp { font-size: 0.8em; color: #7f8c8d; }
+.tweet-text { white-space: pre-wrap; word-wrap: break-word; }
+.tweet-image {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+.delete-tweet-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #95a5a6;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+.delete-tweet-btn:hover { color: #e74c3c; }
+
+/* --- Estilos para la Gestión de Perfiles --- */
+#profileSelector {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background-color: #34495e;
+    color: var(--text-color-light);
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.secondary-btn {
+    background-color: #7f8c8d;
+    margin-bottom: 20px;
+}
+
+.secondary-btn:hover {
+    background-color: #95a5a6;
+}
